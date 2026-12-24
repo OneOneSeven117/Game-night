@@ -9,174 +9,151 @@
 <title>Cast Duel</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-:root{--bg:#07070c;--card:#12121c;--card2:#1a1a28;--line:#2a2a3d;--txt:#f3f0e8;--dim:#9a97a8;--gold:#f5c451;--gold2:#ff9f3a;--good:#3ddc97;--bad:#ff5c7a;--you:#5cc8ff;--them:#ff7ad9}
+@font-face{font-family:Anton;src:url(anton.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Anton;src:url(anton-ext.woff2) format('woff2');font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:DM;src:url(dm.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:DM;src:url(dm-ext.woff2) format('woff2');font-weight:100 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{--bg:#131216;--txt:#fff5e3;--dim:#b8b4bd;--card:#201f25;--line:#36343c;--yellow:#ffce6b;--red:#ec4033;--good:#84e3a8;--bad:#ff988e;--you:#ffce6b;--them:#8bdfff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
-body{background:radial-gradient(1200px 600px at 50% -200px,#2b1d3d 0%,transparent 60%),radial-gradient(800px 400px at 110% 110%,#3a2410 0%,transparent 60%),var(--bg);background-attachment:fixed;overscroll-behavior:none}
-.app{max-width:520px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column}
-.screen{display:none;flex:1;flex-direction:column;gap:14px;animation:fade .25s ease}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 DM,system-ui,sans-serif;color-scheme:dark}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;gap:14px}
 .screen.on{display:flex}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.logo{text-align:center;margin:28px 0 6px}
-.logo .mark{font-size:46px;font-weight:900;letter-spacing:.18em;background:linear-gradient(180deg,#fff3c9,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(245,196,81,.25)}
-.logo .sub{color:var(--dim);font-size:14px;letter-spacing:.3em;text-transform:uppercase;margin-top:2px}
-.reel{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
-.reel i{width:10px;height:10px;border-radius:2px;background:#2b2b3e}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px}
-label{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:8px}
-input[type=text]{width:100%;font-size:20px;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:#0c0c14;color:var(--txt);outline:none;-webkit-appearance:none}
-input[type=text]:focus{border-color:var(--gold)}
-button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
-.btn{width:100%;min-height:58px;border-radius:16px;font-size:19px;font-weight:800;letter-spacing:.02em;color:#1a1204;background:linear-gradient(180deg,#ffd877,var(--gold) 50%,var(--gold2));box-shadow:0 6px 24px rgba(245,160,60,.25),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:#1c1c2b;color:var(--txt);box-shadow:none;border:1.5px solid var(--line)}
-.btn:disabled{opacity:.45}
-.row{display:flex;gap:10px}
-.row>*{flex:1}
-.seg{display:flex;background:#0c0c14;border:1.5px solid var(--line);border-radius:14px;padding:4px}
-.seg button{flex:1;min-height:46px;border-radius:10px;background:transparent;color:var(--dim);font-weight:700;font-size:16px;white-space:nowrap;padding:0 4px}
-.seg button.on{background:#262638;color:var(--txt)}
-.code{font-size:64px;font-weight:900;letter-spacing:.2em;text-align:center;color:var(--gold);font-variant-numeric:tabular-nums;padding:8px 0 0 .2em}
-.center{text-align:center}
-.dim{color:var(--dim)}
-.small{font-size:14px}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;font-weight:700}
+button:disabled{opacity:.55}
+.brand{display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:850;letter-spacing:-.6px}
+.brand a{font-size:14px;color:var(--dim);text-decoration:none;font-weight:600;padding:8px 0;letter-spacing:0}
+.ticket{position:relative;overflow:hidden;border-radius:19px;height:152px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff3cf;background:repeating-conic-gradient(from 1deg at 50% 67%,#650f1826 0 9deg,transparent 9deg 18deg),linear-gradient(120deg,#c12628,#ff4c34 48%,#c32229)}
+.ticket:before,.ticket:after{content:'';position:absolute;width:28px;height:28px;border-radius:50%;background:var(--bg);top:calc(50% - 14px);left:-14px}
+.ticket:after{left:auto;right:-14px}
+.ticket small{font-size:11px;font-weight:850;letter-spacing:3px}
+.ticket h1{margin:2px 0;font:400 62px/1.15 Anton,Impact,sans-serif;transform:rotate(-3deg) skew(-7deg);text-shadow:1px 2px #6e1320,3px 6px #791723;white-space:nowrap}
+.ticket span{font-weight:850;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+label{font-weight:650;font-size:14px;color:#dedbe2}
+input[type=text],select{width:100%;min-width:0;background:#141317;border:1px solid var(--line);border-radius:13px;padding:11px 14px;font-size:16px;outline:none}
+input:focus{border-color:var(--yellow)}
+.line{display:flex;align-items:center;gap:8px}
+.line>label{width:58px;flex:none}
+.seg{flex:1;display:flex;gap:3px;padding:3px;border-radius:13px;background:#141317}
+.seg button{flex:1;min-height:38px;border-radius:10px;font-size:14px;color:#bebac3;padding:0 4px;white-space:nowrap}
+.seg button.on{background:#fff5e3;color:#211d22}
+.btn{width:100%;min-height:54px;border-radius:15px;font-size:17px;font-weight:780;color:#fff;background:var(--red);box-shadow:0 3px 0 #992924}
+.btn.ghost{background:var(--card);border:1px solid #454249;box-shadow:none}
+.join{display:flex;gap:8px}
+.join .btn{width:96px;min-height:46px;flex:none}
+.link{color:var(--dim);font-size:15px;padding:8px}
+.code{font:64px/1.2 Anton;letter-spacing:.2em;text-align:center;color:var(--yellow);padding-left:.2em}
+.center{text-align:center}.dim{color:var(--dim)}.small{font-size:14px}
 .players{display:flex;flex-direction:column;gap:8px}
-.pl{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#0c0c14;border:1px solid var(--line);font-size:18px;font-weight:700}
-.dot{width:12px;height:12px;border-radius:50%;background:#444}
-.dot.y{background:var(--you);box-shadow:0 0 12px var(--you)}
-.dot.t{background:var(--them);box-shadow:0 0 12px var(--them)}
-.pulse{animation:pulse 1.2s infinite}
-@keyframes pulse{50%{opacity:.35}}
-/* game */
-.hud{display:flex;align-items:stretch;gap:10px}
-.sc{flex:1;border-radius:16px;padding:10px 12px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
-.sc .n{font-size:13px;font-weight:700;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc .p{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
-.sc.y{border-color:rgba(92,200,255,.45)} .sc.y .p{color:var(--you)}
-.sc.t{border-color:rgba(255,122,217,.45)} .sc.t .p{color:var(--them)}
-.sc .st{position:absolute;right:10px;top:10px;font-size:20px}
-.rnd{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:64px;color:var(--dim);font-size:12px;font-weight:700;letter-spacing:.1em}
-.rnd b{font-size:22px;color:var(--txt)}
-.timer{height:10px;border-radius:6px;background:#1b1b29;overflow:hidden;position:relative}
-.timer .bar{height:100%;width:100%;background:linear-gradient(90deg,var(--good),var(--gold));transform-origin:left;border-radius:6px}
-.timer .mk{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:rgba(255,255,255,.35)}
-.tinfo{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);font-weight:600;margin-top:-6px}
-.marquee{position:relative;border-radius:22px;padding:26px 18px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 0%,#2a2140,#14121e 70%);border:1px solid #3a3150;box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
-.marquee:before{content:"";position:absolute;inset:8px;border-radius:16px;border:2px dotted rgba(245,196,81,.35);pointer-events:none}
-.marquee .k{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:800;text-transform:uppercase}
-.marquee .t{font-size:32px;line-height:1.1;font-weight:900;margin:10px 0 6px;text-wrap:balance}
-.marquee .yr{font-size:18px;color:var(--dim);font-weight:700}
-.marquee .cd{font-size:96px;font-weight:900;color:var(--gold)}
-.guess{display:flex;gap:10px}
-.guess input{flex:1}
-.guess .btn{width:auto;min-width:96px;padding:0 16px}
-.fb{min-height:56px;text-align:center;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column}
-.fb.good{color:var(--good)} .fb.bad{color:var(--bad)}
-.shake{animation:shake .35s}
-@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.pop{animation:pop .4s}
-@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-.tries{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.tries span{font-size:13px;padding:4px 10px;border-radius:999px;background:#2a1520;color:#ff9fb2;text-decoration:line-through}
-.res{display:flex;flex-direction:column;gap:8px}
-.ri{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:14px;background:#0c0c14;border:1px solid var(--line)}
-.ri .a{font-size:17px;font-weight:700}
-.ri .who{font-size:13px;color:var(--dim)}
-.ri .pts{font-size:22px;font-weight:900}
-.castlist{font-size:15px;color:var(--dim);line-height:1.5;text-align:center}
-.castlist b{color:var(--txt);font-weight:600}
-.final .big{font-size:40px;font-weight:900;text-align:center;line-height:1.1}
-.hist{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto}
-.hist div{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:8px 10px;background:#0c0c14;border-radius:10px}
-.hist .mt{flex:1;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#2a2a3d;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
-.toast.on{opacity:1}
-.banner{background:#3a1b24;color:#ffb3c2;border:1px solid #6a2a3a;padding:10px 12px;border-radius:12px;font-size:14px;text-align:center;display:none}
-.banner.on{display:block}
-.rules{font-size:15px;line-height:1.5;color:var(--dim)}
-.rules b{color:var(--txt)}
+.pl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.dot{width:8px;height:8px;border-radius:50%;background:#75717c}.dot.y{background:var(--you)}.dot.t{background:var(--them)}
+.pulse{animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.3}}
+.rules{font-size:14px;color:var(--dim);line-height:1.5}
 .spacer{flex:1}
-.link{background:none;color:var(--dim);text-decoration:underline;font-size:15px;padding:10px}
-#s-game:focus-within{gap:8px}
-#s-game:focus-within .marquee{min-height:0;padding:14px}
-#s-game:focus-within .marquee .t{font-size:24px;margin:4px 0}
-#s-game:focus-within .marquee .cd{font-size:48px}
-select{width:100%;font-size:16px;padding:12px;border-radius:12px;background:#0c0c14;color:var(--txt);border:1.5px solid var(--line)}
-.sug{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.sug button{min-height:44px;border-radius:12px;background:#262638;color:var(--txt);font-weight:700;font-size:15px;padding:4px 8px}
+/* game */
+body.playing .app{height:100dvh;min-height:0;overflow:hidden;padding-left:8px;padding-right:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#s-game{gap:8px;min-height:0;overflow-y:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.bar-top{display:flex;justify-content:space-between;gap:8px}
+.bar-top button{font-size:14px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:11px;min-height:36px;padding:0 14px}
+.bar-top button[data-armed]{color:#fff;background:var(--red)}
+.hud{display:flex;justify-content:space-between;gap:10px}
+.sc{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;min-width:0}
+.sc .av{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:23px;border-radius:50%;background:#fdc46722;border:1px solid #ffc26848}
+.sc.t{flex-direction:row-reverse}.sc.t .av{background:#74cdff22;border-color:#99d8ff42}
+.sc .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
+.sc .p{font-size:22px;font-variant-numeric:tabular-nums}
+.roundhead{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#cbc7d4;margin-bottom:5px}
+.timer{height:6px;border-radius:8px;background:#33313a;overflow:hidden}
+.timer .bar{height:100%;background:var(--yellow);transform-origin:left}
+.prompt{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px 0}
+.prompt .k{color:var(--yellow);font-weight:700;font-size:15px}
+.prompt .t{font-size:30px;line-height:1.08;font-weight:850;letter-spacing:-.04em;margin-top:6px;text-wrap:balance}
+.prompt .yr{display:none}
+.cd{font:60px/1.2 Anton;color:var(--yellow)}
+.typed{display:flex;align-items:center;gap:10px;min-height:52px;border-radius:15px;background:#fff5e3;color:#241b20;padding:0 15px;font-size:19px;font-weight:600;overflow:hidden;white-space:pre}
+.typed:before{content:'🔍';font-size:16px}
+.typed span{white-space:pre}
+.typed .caret{width:2px;height:22px;background:var(--red);margin-left:-9px;animation:pulse 1s infinite}
+.typed em{font-style:normal;color:#756d6f;font-weight:500;font-size:17px;display:none}
+.typed.empty span{display:none}.typed.empty em{display:inline}.typed.empty .caret{margin-left:0}
+.sug{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:98px;align-content:start;margin-top:6px}
+.sug button{height:46px;background:var(--card);border:1px solid #44414c;border-radius:13px;font-size:15px;line-height:1.1;padding:2px 8px;overflow:hidden}
+.sug button:first-child{border-color:var(--yellow);color:#ffdb8e}
+.sug p{grid-column:1/-1;margin:6px 0;text-align:center;font-size:14px;color:var(--dim)}
+#b-pass{align-self:flex-end;color:var(--txt);font-size:14px;padding:4px 8px}
+.kb{display:flex;flex-direction:column;gap:6px;flex:none}
+.kr{display:flex;justify-content:center;gap:5px}
+.kr button{flex:1;max-width:44px;height:46px;border-radius:8px;background:#3a3842;font-size:20px;font-weight:600;padding:0;touch-action:none}
+.kr button:active{background:#6a6675}
+.kr button.wide{max-width:64px;flex:1.6}
+.kr button.space{max-width:none;flex:4;font-size:15px}
+.kr button.go{max-width:none;flex:2;background:var(--red);font-size:17px}
+#s-game.over .entry,#s-game.over .kb,#s-game.over .fb,#s-game.over .tries{display:none}
+#s-game.over .prompt{flex:0}
+.fb{min-height:20px;text-align:center;font-weight:700;font-size:15px;display:flex;justify-content:center;gap:8px}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.tries{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tries:empty{display:none}
+.tries span{font-size:12px;padding:1px 9px;border-radius:999px;background:#2a1a20;color:#ff9fb2;text-decoration:line-through}
+.shake{animation:shake .35s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{animation:pop .3s}@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
+.res{display:flex;flex-direction:column;gap:8px}
+.ri{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.ri .a{font-size:17px;font-weight:700}.ri .who{font-size:13px;color:var(--dim)}.ri .pts{font-size:22px;font-weight:900}
+.castlist{font-size:15px;color:var(--dim);line-height:1.5;text-align:center}.castlist b{color:var(--txt);font-weight:600}
+.final .big{font:40px/1.2 Anton;text-align:center}
+.hist{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto}
+.hist div{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:8px 10px;background:#141317;border-radius:10px}
+.hist .mt{flex:1;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--yellow);color:#18131b;padding:10px 16px;border-radius:13px;font-weight:650;font-size:15px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
+body.playing .toast{bottom:auto;top:calc(env(safe-area-inset-top) + 56px)}
+.toast.on{opacity:1}
+.banner{background:#3a1b24;color:#ffb3c2;padding:8px 12px;border-radius:12px;font-size:14px;text-align:center;display:none}.banner.on{display:block}
+@media(max-height:640px){.sc .av{width:30px;height:30px;font-size:17px}.prompt .t{font-size:23px}.kr button{height:40px}.sug{min-height:86px}.sug button{height:40px}.typed{min-height:44px}.bar-top button{min-height:30px}}
+@media(max-height:600px){#s-game{gap:6px}.sug{min-height:40px}.sug button:nth-child(n+3){display:none}.kr button{height:38px}.kb{gap:5px}#b-pass{padding:0 8px}.prompt .t{font-size:21px}}
 </style>
 </head>
 <body>
 <div class="app">
-
-<!-- HOME -->
 <section class="screen on" id="s-home">
-  <div class="logo"><div class="mark">CAST DUEL</div><div class="sub">Name the cast · Beat your partner</div>
-  <div class="reel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  <div class="card">
-    <label for="name">Your name</label>
-    <input type="text" id="name" maxlength="14" placeholder="e.g. Sam" autocomplete="off" autocorrect="off">
-  </div>
-  <div class="card">
-    <label>Movies</label>
-    <div class="seg" id="seg-level"><button data-v="hits" class="on">Big hits</button><button data-v="all">Deep cuts too</button></div>
-    <div style="height:10px"></div><select id="genre"><option value="all">All genres</option></select>
-    <div style="height:10px"></div>
-    <div class="seg" id="seg-era"><button data-v="all" class="on">All years</button><button data-v="old">Pre-1990</button><button data-v="mid">1990–2009</button><button data-v="new">2010+</button></div>
-    <div style="height:14px"></div><label>Rounds</label>
-    <div class="seg" id="seg-rounds"><button data-v="5">5</button><button data-v="10" class="on">10</button><button data-v="15">15</button><button data-v="20">20</button></div>
-    <div style="height:14px"></div><label>Seconds per round</label>
-    <div class="seg" id="seg-secs"><button data-v="15">15</button><button data-v="20" class="on">20</button><button data-v="30">30</button></div>
-    <div class="center dim small" id="poolinfo" style="margin-top:8px"></div>
-  </div>
+  <div class="brand">🎬 Cast Duel <a href="../">‹ Game Night</a></div>
+  <div class="ticket"><small>MOVIE TRIVIA</small><h1>CAST DUEL</h1><span>Name the cast. Beat the clock.</span></div>
+  <div class="card"><div class="line"><label for="name">You</label><input type="text" id="name" maxlength="14" placeholder="Your name" autocomplete="off" autocorrect="off"></div></div>
+  <div class="card"><div class="line"><label>Movies</label><div class="seg" id="seg-level"><button data-v="hits" class="on">Big hits</button><button data-v="all">Deep cuts too</button></div></div><div class="line"><label>Genre</label><select id="genre"><option value="all">All genres</option></select></div><div class="line"><label>Years</label><div class="seg" id="seg-era"><button data-v="all" class="on">All</button><button data-v="old">&lt;1990</button><button data-v="mid">90–09</button><button data-v="new">2010+</button></div></div><div class="line"><label>Rounds</label><div class="seg" id="seg-rounds"><button data-v="5">5</button><button data-v="10" class="on">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div><div class="line"><label>Timer</label><div class="seg" id="seg-secs"><button data-v="15">15s</button><button data-v="20" class="on">20s</button><button data-v="30">30s</button></div></div><div class="center dim small" id="poolinfo"></div></div>
   <button class="btn" id="b-create">Create a room</button>
-  <div class="card">
-    <label for="joincode">Join with a code</label>
-    <div class="guess"><input type="text" id="joincode" maxlength="4" placeholder="ABCD" autocomplete="off" autocorrect="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.3em;font-weight:800"><button class="btn" id="b-join">Join</button></div>
-  </div>
-  <button class="btn ghost" id="b-solo">Solo practice</button>
-  <div class="card rules"><b>How to play:</b> a movie appears — type <b>any actor</b> from its cast. <b>100 pts</b> for a correct answer plus a <b>speed bonus</b> (up to +100) if you get it in under 10 seconds. Last names work when they're unique. Wrong guesses cost nothing — keep trying until time runs out.</div>
+  <div class="join"><input type="text" id="joincode" maxlength="4" placeholder="Room code" autocomplete="off" autocorrect="off" autocapitalize="characters" style="text-transform:uppercase;font-weight:800"><button class="btn ghost" id="b-join">Join</button></div>
+  <button class="link" id="b-solo">Practice solo</button>
+  <div class="rules">Name anyone in the cast. 100 points, plus up to 100 more for speed in the first 10 seconds.</div>
   <div class="center dim small" id="dbinfo"></div>
 </section>
-
-<!-- LOBBY -->
 <section class="screen" id="s-lobby">
-  <div class="logo" style="margin-top:10px"><div class="mark" style="font-size:30px">CAST DUEL</div></div>
-  <div class="card center" id="lobby-host">
-    <label>Room code</label>
-    <div class="code" id="l-code">····</div>
-    <div class="dim small" id="l-status">Connecting…</div>
-    <div style="height:12px"></div>
-    <button class="btn ghost" id="b-share">Share invite link</button>
-  </div>
-  <div class="card">
-    <label>Players</label>
-    <div class="players" id="l-players"></div>
-  </div>
+  <div class="brand">🎬 Cast Duel</div>
+  <div class="card center" id="lobby-host"><label>Room code</label><div class="code" id="l-code">····</div><div class="dim small" id="l-status">Connecting…</div><button class="btn ghost" id="b-share">Share invite link</button></div>
+  <div class="card"><label>Players</label><div class="players" id="l-players"></div></div>
   <div id="l-settings"></div>
   <div class="spacer"></div>
   <button class="btn" id="b-start" disabled>Waiting for partner…</button>
   <button class="link" id="b-leave">Leave</button>
 </section>
-
-<!-- GAME -->
 <section class="screen" id="s-game">
+  <div class="bar-top"><button id="b-quit">✕ Quit</button><button id="b-restart">↻ Restart</button></div>
   <div class="banner" id="g-banner"></div>
   <div class="hud">
-    <div class="sc y"><div class="n" id="g-yn">You</div><div class="p" id="g-ys">0</div><div class="st" id="g-yst"></div></div>
-    <div class="rnd">ROUND<b id="g-r">1/10</b></div>
-    <div class="sc t" id="g-tcard"><div class="n" id="g-tn">Partner</div><div class="p" id="g-ts">0</div><div class="st" id="g-tst"></div></div>
+    <div class="sc"><span class="av">🍿</span><span class="n" id="g-yn">You</span><span class="p" id="g-ys">0</span><span id="g-yst"></span></div>
+    <div class="sc t" id="g-tcard"><span class="av">🥤</span><span class="n" id="g-tn">Partner</span><span class="p" id="g-ts">0</span><span id="g-tst"></span></div>
   </div>
-  <div class="timer"><div class="bar" id="g-bar"></div><div class="mk"></div></div>
-  <div class="tinfo"><span id="g-bonus">Speed bonus</span><span id="g-sec">20s</span></div>
-  <div class="marquee" id="g-marq"><div class="k" id="g-k">Now showing</div><div class="t" id="g-title"></div><div class="yr" id="g-year"></div></div>
-  <form class="guess" id="g-form" autocomplete="off">
-    <input type="text" id="g-in" placeholder="Name an actor…" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go">
-    <button class="btn" type="submit" id="g-go">Go</button>
-  </form>
-  <div class="sug" id="g-sug"></div>
+  <div><div class="roundhead"><span>Round <span id="g-r">1/10</span></span><span id="g-bonus"></span><span id="g-sec">20s</span></div><div class="timer"><div class="bar" id="g-bar"></div></div></div>
+  <div class="prompt" id="g-marq"><div class="k" id="g-k"></div><div class="t" id="g-title"></div><div class="yr" id="g-year"></div></div>
   <div class="fb" id="g-fb"></div>
   <div class="tries" id="g-tries"></div>
+  <div class="entry" id="g-form">
+    <div id="g-in" class="typed empty"><span></span><i class="caret"></i><em>Type an actor’s name</em></div>
+    <div class="sug" id="g-sug"></div>
+  </div>
+  <button class="entry" id="b-pass">Pass →</button>
+  <div class="kb" id="g-kb"></div>
   <div id="g-reveal" style="display:none;flex-direction:column;gap:12px">
     <div class="res" id="g-res"></div>
     <div class="castlist" id="g-cast"></div>
@@ -184,14 +161,12 @@ select{width:100%;font-size:16px;padding:12px;border-radius:12px;background:#0c0
     <div class="center dim small" id="g-nextinfo"></div>
   </div>
 </section>
-
-<!-- FINAL -->
 <section class="screen final" id="s-final">
-  <div class="logo" style="margin-top:14px"><div class="sub">Final credits</div></div>
+  <div class="center dim small" style="letter-spacing:3px">FINAL CREDITS</div>
   <div class="big" id="f-win"></div>
   <div class="hud">
-    <div class="sc y"><div class="n" id="f-yn">You</div><div class="p" id="f-ys">0</div></div>
-    <div class="sc t" id="f-tcard"><div class="n" id="f-tn">Partner</div><div class="p" id="f-ts">0</div></div>
+    <div class="sc"><span class="av">🍿</span><span class="n" id="f-yn">You</span><span class="p" id="f-ys">0</span></div>
+    <div class="sc t" id="f-tcard"><span class="av">🥤</span><span class="n" id="f-tn">Partner</span><span class="p" id="f-ts">0</span></div>
   </div>
   <div class="card"><label>Rounds</label><div class="hist" id="f-hist"></div></div>
   <div class="spacer"></div>
@@ -199,7 +174,6 @@ select{width:100%;font-size:16px;padding:12px;border-radius:12px;background:#0c0
   <div class="center dim small" id="f-info"></div>
   <button class="link" id="b-home">Back to start</button>
 </section>
-
 </div>
 <div class="toast" id="toast"></div>
 
@@ -230,10 +204,11 @@ function find(q){
 function suggest(){
   const box=$('g-sug'); box.textContent='';
   if(S.phase!=='play'||S.myAns) return;
-  for(const n of find($('g-in').value)){
+  const list=find(typed);
+  if(!list.length){ const p=document.createElement('p'); p.textContent= norm(typed).join('').length<2 ? 'Try “br pi” for Brad Pitt. Tap a name to submit.' : 'No match. Try a surname or initials.'; box.append(p); return; }
+  for(const n of list){
     const btn=document.createElement('button'); btn.type='button'; btn.textContent=n;
-    btn.addEventListener('pointerdown',e=>e.preventDefault());
-    btn.onclick=()=>{ $('g-in').value=n; submitGuess(); box.textContent=''; };
+    btn.onclick=()=>{ $('g-in').value=n; submitGuess(true); };
     box.append(btn);
   }
 }
@@ -304,7 +279,7 @@ function matchActor(mi, guess){
 function scoreFor(ms){ return 100 + (ms<BONUS_MS ? Math.round((BONUS_MS-ms)/100) : 0); }
 
 /* ---------- helpers ---------- */
-function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); }
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); document.body.classList.toggle('playing',id==='s-game'); window.scrollTo(0,0); }
 let toastT; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2600); }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function rng(seed){ let a=seed>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
@@ -397,6 +372,7 @@ function syncMsg(){ return {t:'sync',names:S.names,order:S.order,round:S.round,s
 
 function onMsg(m){
   if(!MOVIES.length){ ready.then(()=>onMsg(m)); return; }
+  if(m.t==='bye'){ if(S.role==='guest'){ toast((S.names[0]||'Host')+' left the game'); leave(true); } else toast((S.names[1]||'Partner')+' left the game'); return; }
   if(S.role==='host'){
     if(m.t==='hello'){ S.names[1]=m.name; renderLobby(); send({t:'names',names:S.names}); renderHud(); toast(m.name+' joined!'); vib(30); }
     else if(m.t==='answer'){ if(m.r===S.round && S.phase==='play' && !S.theirAns){ S.theirAns={actor:m.actor,ms:m.ms,pts:scoreFor(m.ms)}; send({t:'got',r:S.round,who:1}); partnerGot(); checkRoundEnd(); } }
@@ -445,7 +421,8 @@ function beginRound(r, elapsed){
   S.round=r; S.myAns=null; S.theirAns=null;
   const mv=MOVIES[S.order[r]];
   $('g-r').textContent=(r+1)+'/'+S.order.length;
-  $('g-reveal').style.display='none'; $('g-fb').textContent=''; $('g-fb').className='fb'; $('g-tries').innerHTML='';
+  $('g-reveal').style.display='none'; $('s-game').classList.remove('over'); $('s-game').scrollTop=0;
+  $('b-pass').style.display= S.mode==='solo'?'':'none'; $('b-restart').style.visibility= S.role==='guest'?'hidden':''; $('g-fb').textContent=''; $('g-fb').className='fb'; $('g-tries').innerHTML='';
   $('g-yst').textContent=''; $('g-tst').textContent='';
   $('g-in').value=''; $('g-go').disabled=true;
   window.scrollTo(0,0);
@@ -453,24 +430,21 @@ function beginRound(r, elapsed){
   renderHud();
   const go=()=>{
     S.phase='play'; S.roundStart=Date.now()-(elapsed||0);
-    $('g-k').textContent='Name anyone in the cast of';
-    $('g-title').textContent=mv.t; $('g-year').textContent='('+mv.y+')';
+    $('g-k').textContent=['🎬 Movie',mv.y,GENRES[mv.g[0]]].filter(Boolean).join(' · ');
+    $('g-title').textContent=mv.t;
     $('g-marq').classList.remove('pop'); void $('g-marq').offsetWidth; $('g-marq').classList.add('pop');
-    $('g-go').disabled=false; $('g-in').focus(); hint();
+    $('g-go').disabled=false; suggest();
     tick();
     later(()=>{ if(S.phase==='play'){ if(!S.myAns){ $('g-go').disabled=true; $('g-fb').className='fb bad'; $('g-fb').textContent="Time's up!"; } if(S.role!=='guest') endRound(); } }, ROUND_MS-(elapsed||0) + (S.mode==='duo'?1200:0));
     if(S.role==='guest') later(()=>{ if(!S.myAns && S.phase==='play'){ $('g-go').disabled=true; $('g-fb').className='fb bad'; $('g-fb').textContent="Time's up!"; } }, ROUND_MS-(elapsed||0));
   };
   if(elapsed){ go(); return; }
-  S.phase='count'; hint();
+  S.phase='count';
   $('g-k').textContent='Round '+(r+1); $('g-year').textContent='';
   let n=3; $('g-title').innerHTML='<span class="cd">3</span>';
   const step=()=>{ n--; if(n<=0){ go(); } else { $('g-title').innerHTML='<span class="cd">'+n+'</span>'; later(step,COUNTDOWN_MS/3); } };
   later(step,COUNTDOWN_MS/3);
 }
-// Phones open the keyboard only after a tap, so ask for one if the box isn't focused.
-function hint(){ const on=document.activeElement===$('g-in'); $('g-in').placeholder= on?'Name an actor…':'Tap here to open keyboard'; }
-function focusGuess(){ $('g-in').focus({preventScroll:true}); hint(); }
 function tick(){
   const el=Date.now()-S.roundStart, left=Math.max(0,ROUND_MS-el);
   $('g-bar').style.transform='scaleX('+(left/ROUND_MS)+')';
@@ -478,25 +452,26 @@ function tick(){
   $('g-bonus').textContent= el<BONUS_MS ? 'Speed bonus +'+Math.round((BONUS_MS-el)/100) : 'No bonus — still 100 pts';
   if(S.phase==='play' && left>0) S.raf=requestAnimationFrame(tick);
 }
-function submitGuess(e){
-  e && e.preventDefault();
+function submitGuess(tapped){
   if(S.phase!=='play' || S.myAns) return;
   const el=Date.now()-S.roundStart; if(el>ROUND_MS) return;
-  const v=$('g-in').value.trim(); if(!v) return;
-  const m=matchActor(S.order[S.round], v);
+  let v=typed.trim(); if(!v) return;
+  let m=matchActor(S.order[S.round], v);
+  // Go on a half-typed name takes the top suggestion
+  if(!m && tapped!==true){ const top=find(v)[0]; if(top){ v=top; m=matchActor(S.order[S.round], v); } }
   if(m && !m.ambiguous){
     const pts=scoreFor(el);
     S.myAns={actor:m.name,ms:el,pts};
     $('g-go').disabled=true;
     $('g-fb').className='fb good pop'; $('g-fb').innerHTML='✓ '+esc(m.name)+'<span class="small">+'+pts+' · '+(el/1000).toFixed(1)+'s</span>';
-    $('g-yst').textContent='✅'; vib([20,40,20]);
+    $('g-yst').textContent='✅'; $('g-sug').textContent=''; vib([20,40,20]);
     if(S.role==='guest'){ send({t:'answer',r:S.round,actor:m.name,ms:el}); }
     else { if(S.mode==='duo') send({t:'got',r:S.round,who:0}); checkRoundEnd(); }
   } else {
     $('g-fb').className='fb bad'; $('g-fb').textContent = m&&m.ambiguous ? 'More than one '+v+' — add a first name' : 'Not in the cast';
     const f=$('g-form'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); vib(60);
     if(!(m&&m.ambiguous)){ const s=document.createElement('span'); s.textContent=v; $('g-tries').appendChild(s); }
-    $('g-in').value=''; $('g-in').focus();
+    $('g-in').value='';
   }
 }
 function partnerGot(){ $('g-tst').textContent='✅'; $('g-tcard').classList.remove('pop'); void $('g-tcard').offsetWidth; $('g-tcard').classList.add('pop'); if(!S.myAns) toast(S.names[them()]+' got one!'); }
@@ -530,7 +505,7 @@ function reveal(r,res){
   const named=new Set(res.filter(Boolean).map(a=>a.actor));
   const others=mv.c.map(x=>x[0]).filter(n=>!named.has(n)).slice(0,8);
   $('g-cast').innerHTML='Also in the cast: <b>'+others.map(esc).join('</b>, <b>')+'</b>';
-  $('g-reveal').style.display='flex';
+  $('g-reveal').style.display='flex'; $('s-game').classList.add('over');
   const last = r+1>=S.order.length;
   if(S.role!=='guest'){
     $('b-next').style.display=''; $('b-next').textContent= last?'See final score':'Next movie';
@@ -568,31 +543,65 @@ function renderLobby(){
   $('l-players').innerHTML=rows.join('');
   if(S.role==='host'){ const ok=!!(S.names[1] && S.conn && S.conn.open); $('b-start').disabled=!ok; $('b-start').textContent= ok?'Start game':'Waiting for partner…'; }
 }
-function leave(){
-  clearTimers(); S.phase='idle'; S.mode=null;
-  try{ S.conn && S.conn.close(); }catch(e){} try{ S.peer && S.peer.destroy(); }catch(e){}
+function leave(quiet){
+  if(!quiet) send({t:'bye'});
+  clearTimers(); S.phase='idle'; S.mode=null; banner('');
+  const conn=S.conn, peer=S.peer;
+  try{ conn && conn.close({flush:true}); }catch(e){} setTimeout(()=>{ try{ peer && peer.destroy(); }catch(e){} },400);
+  $('b-share').style.display='';
   S.conn=null; S.peer=null; sessionStorage.removeItem('cd-host'); sessionStorage.removeItem('cd-guest');
   history.replaceState(null,'',location.pathname); show('s-home');
 }
 
+/* ---------- built-in keyboard: the phone's own keyboard (and AutoFill) never opens ---------- */
+let typed='';
+Object.defineProperty($('g-in'),'value',{get:()=>typed,set:v=>{ typed=String(v).slice(0,30); const el=$('g-in'); el.querySelector('span').textContent=typed; el.classList.toggle('empty',!typed); suggest(); }});
+function press(k){
+  if(S.phase!=='play'||S.myAns) return;
+  if(k==='go') submitGuess();
+  else if(k==='del') $('g-in').value=typed.slice(0,-1);
+  else if(k===' ') { if(typed && !typed.endsWith(' ')) $('g-in').value=typed+' '; }
+  else $('g-in').value=typed+(typed===''||typed.endsWith(' ')?k.toUpperCase():k.toLowerCase());
+}
+function buildKeys(){
+  const rows=['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>[...r].map(c=>[c.toUpperCase(),c,'']));
+  rows[2].push(['⌫','del','wide']); rows.push([['space',' ','space'],['Go','go','go']]);
+  for(const row of rows){
+    const div=document.createElement('div'); div.className='kr';
+    for(const [text,key,cls] of row){
+      const b=document.createElement('button'); b.type='button'; b.textContent=text; b.className=cls;
+      if(key==='go') b.id='g-go';
+      if(key==='del') b.setAttribute('aria-label','Delete');
+      b.addEventListener('pointerdown',e=>{ e.preventDefault(); press(key); });
+      div.append(b);
+    }
+    $('g-kb').append(div);
+  }
+}
+buildKeys();
+document.addEventListener('keydown',e=>{
+  if(!$('s-game').classList.contains('on')||e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key==='Enter'?'go':e.key==='Backspace'?'del':/^[a-zA-Z0-9 ]$/.test(e.key)?e.key:null;
+  if(k){ e.preventDefault(); press(k); }
+});
 /* ---------- wiring ---------- */
 $('name').value = localStorage.getItem('cd-name')||'';
 $('name').addEventListener('input',()=>localStorage.setItem('cd-name',$('name').value.trim()));
 $('b-create').onclick=()=>{ if(!$('name').value.trim()){ $('name').focus(); toast('Enter your name first'); return; } createRoom(); };
 $('b-join').onclick=()=>{ if(!$('name').value.trim()){ $('name').focus(); toast('Enter your name first'); return; } joinRoom($('joincode').value); };
 $('joincode').addEventListener('keydown',e=>{ if(e.key==='Enter') $('b-join').click(); });
-$('g-in').addEventListener('input',suggest);
 $('genre').onchange=()=>{ S.settings.genre=$('genre').value; count(); };
-$('b-solo').onclick=()=>{ if(!MOVIES.length){ toast('Still loading movies'); return; } S.mode='solo'; S.role='solo'; S.names=[myName(),'']; startGame(); focusGuess(); };
-$('b-start').onclick=()=>{ if(S.role==='host'){ startGame(); focusGuess(); } };
-$('b-leave').onclick=leave; $('b-home').onclick=leave;
-$('g-form').addEventListener('submit',submitGuess);
-$('b-next').onclick=()=>{ if(S.role!=='guest' && S.phase==='reveal'){ nextRound(); if(S.phase!=='final') focusGuess(); } };
-// Tapping Go, Next or the clue must not close the keyboard.
-['g-go','b-next','g-marq'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.preventDefault()));
-$('g-marq').addEventListener('click',focusGuess);
-$('g-in').addEventListener('focus',hint); $('g-in').addEventListener('blur',hint);
-$('b-rematch').onclick=()=>{ if(S.role==='guest'){ send({t:'rematch'}); toast('Asked '+S.names[0]+' for a rematch'); } else { if(S.mode==='duo' && !(S.conn&&S.conn.open)){ toast('Partner is not connected'); return; } startGame(); focusGuess(); } };
+$('b-solo').onclick=()=>{ if(!MOVIES.length){ toast('Still loading movies'); return; } S.mode='solo'; S.role='solo'; S.names=[myName(),'']; startGame(); };
+$('b-start').onclick=()=>{ if(S.role==='host') startGame(); };
+$('b-leave').onclick=()=>leave(); $('b-home').onclick=()=>leave();
+function twoTap(id,fn){ const b=$(id), label=b.textContent; let t;
+  b.onclick=()=>{ if(b.dataset.armed){ clearTimeout(t); delete b.dataset.armed; b.textContent=label; fn(); }
+    else { b.dataset.armed=1; b.textContent='Tap again'; t=setTimeout(()=>{ delete b.dataset.armed; b.textContent=label; },2500); } }; }
+twoTap('b-quit',()=>leave());
+twoTap('b-restart',()=>{ if(S.role==='guest') return; if(S.mode==='duo'&&!(S.conn&&S.conn.open)){ toast('Partner is not connected'); return; } startGame(); });
+$('b-pass').onclick=()=>{ if(S.mode==='solo'&&S.phase==='play'&&!S.myAns) endRound(); };
+$('b-next').onclick=()=>{ if(S.role!=='guest' && S.phase==='reveal') nextRound(); };
+$('b-rematch').onclick=()=>{ if(S.role==='guest'){ send({t:'rematch'}); toast('Asked '+S.names[0]+' for a rematch'); } else { if(S.mode==='duo' && !(S.conn&&S.conn.open)){ toast('Partner is not connected'); return; } startGame(); } };
 $('b-share').onclick=async()=>{
   const url=location.origin+location.pathname+'?room='+S.code;
   const text='Join my Cast Duel game! Code '+S.code;
