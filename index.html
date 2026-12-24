@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Game Night</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Game Night</h1>
+<div id="list"></div>
+<script>
+// Add a game: make its page, then add one line here.
+const GAMES=[
+ ["cast-duel/","Cast Duel","Name the cast. Head to head."],
+ ["split-map.html","Split Map","Co-op. You each see half the island."]
+];
+for(const [url,name,note] of GAMES){
+  const a=document.createElement('a');a.className='card';a.href=url;
+  a.innerHTML=`<b>${name}</b><br><small>${note}</small>`;
+  document.getElementById('list').append(a);
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
