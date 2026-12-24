@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#170a2e">
+<title>Reel to Reel</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="app">
+<section class="screen on" id="s-home">
+  <div class="top"><a href="../">‹ Game Night</a></div>
+  <div class="title">
+    <svg viewBox="0 0 360 104" aria-hidden="true"><defs><g id="reel"><circle r="42" fill="#ffc27a"/><circle r="6" fill="#170a2e"/><g fill="#170a2e"><circle cy="-23" r="10.5"/><circle cx="21.9" cy="-7.1" r="10.5"/><circle cx="13.5" cy="18.6" r="10.5"/><circle cx="-13.5" cy="18.6" r="10.5"/><circle cx="-21.9" cy="-7.1" r="10.5"/></g></g></defs>
+      <path d="M84 92C150 100 210 40 276 12" fill="none" stroke="#07020f" stroke-width="15"/><path d="M84 92C150 100 210 40 276 12" fill="none" stroke="#ff5f9e" stroke-width="11" stroke-dasharray="15 3"/>
+      <g transform="translate(76 52)"><use href="#reel" class="spin"/></g><g transform="translate(284 52)"><use href="#reel" class="spin"/></g></svg>
+    <h1>Reel to Reel</h1><p>Movie, actor, movie, actor. No repeats.</p></div>
+  <div class="modes" id="mode"><button class="mode" data-v="roll"><b>Keep it rolling</b><span>Build 30 links together before the film runs out.</span></button><button class="mode" data-v="connect"><b>Connect two</b><span>Find a path from one movie to another. No clock.</span></button></div>
+  <div class="line" id="row-diff"><label>Clock</label><div class="seg" id="diff"><button data-v="off">Off</button><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button></div></div>
+  <div class="line" id="row-len"><label>Path</label><div class="seg" id="len"><button data-v="2">Short</button><button data-v="3">Long</button></div></div>
+  <input id="name" maxlength="12" placeholder="Your name" aria-label="Your name" autocomplete="off" autocorrect="off">
+  <button class="btn" id="b-create">Play on two phones</button>
+  <div class="join"><input id="joincode" maxlength="4" placeholder="Room code" aria-label="Room code" autocomplete="off" autocorrect="off" autocapitalize="characters"><button class="btn alt" id="b-join">Join</button></div>
+  <button class="btn alt" id="b-one">Play on this phone</button>
+  <details><summary>How it works</summary>
+    <p>Name an <b>actor</b> in the movie, then your partner names <b>another movie</b> with that actor. Keep going. Talk, argue, help each other out.</p>
+    <p>Six links make a reel. Finish five reels to win. You swap jobs every reel, and each reel has a scene card with a bonus.</p>
+    <p>A wrong answer costs 5 seconds. If you know you’re right and the game is missing it, tap <b>Count it</b>. You get two of those.</p>
+    <p id="dbinfo"></p><p>Cast data: <a href="https://www.cs.cmu.edu/~ark/personas/">CMU Movie Summary Corpus</a> and <a href="https://github.com/prust/wikipedia-movie-data">wikipedia-movie-data</a>. <a href="CREDITS.txt">Credits and licenses</a></p></details>
+</section>
+<section class="screen" id="s-lobby">
+  <div class="top"><button class="link" id="b-leave">‹ Leave</button></div>
+  <h2 class="center">Room code</h2><div class="code" id="l-code"></div><p class="center dim" id="l-status"></p>
+  <button class="btn alt" id="b-share">Share invite link</button>
+  <div id="l-seats"></div><div class="sp"></div><button class="btn" id="b-start" disabled></button>
+</section>
+<section class="screen" id="s-play">
+  <div class="top"><button class="chip" id="b-quit">Quit</button><span id="count"></span><button class="chip" id="b-sound"></button></div>
+  <div class="status"><div class="clock" id="clock"><svg viewBox="0 0 80 80"><circle class="hub" cx="40" cy="40" r="31"/><g class="spin" style="transform-box:view-box"><circle class="hole" cx="40" cy="17" r="4.5"/><circle class="hole" cx="60" cy="51.5" r="4.5"/><circle class="hole" cx="20" cy="51.5" r="4.5"/></g><circle class="ring" cx="40" cy="40" r="36" stroke-dasharray="226.2"/></svg><b id="secs"></b></div><div class="info"><div id="stage"></div><div class="card" id="card"></div></div></div>
+  <div class="strip" id="strip"></div>
+  <div class="ask"><div class="who" id="who"></div><div class="q" id="q"></div><div class="n" id="node"></div></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="box" id="box"></div><div class="sug" id="sug"></div>
+  <div class="help" id="help"></div>
+  <div class="tools" id="tools"></div><div class="kb" id="kb"></div>
+</section>
+<section class="screen" id="s-over">
+  <h2 class="big" id="o-title"></h2><p class="center dim" id="o-sub"></p><div class="facts" id="o-facts"></div>
+  <div class="list" id="o-list"></div><p class="center" id="o-miss"></p><div class="sp"></div>
+  <button class="btn" id="b-more">Keep rolling</button><button class="btn" id="b-again">Play again</button>
+  <button class="btn alt" id="b-sharechain">Share your chain</button><button class="link" id="b-home">Back to start</button>
+</section></div>
+<div class="sheet" id="sheet" hidden><div><h2 id="p-title"></h2><p class="dim" id="p-sub"></p><div id="p-list" style="display:grid;gap:8px"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="peerjs.min.js"></script><script src="game.js"></script></body></html>
